@@ -323,10 +323,17 @@ export default function Home() {
             <ImageLightbox className="food-gallery-image food-gallery-image-seven" src="/images/long-coc/meal-7.jpg" alt="Món ăn Long Cốc số 6" />
           </div>
           <div className="menu-previews" aria-label="Ảnh thực đơn Long Cốc">
-            <ImageLightbox className="menu-preview menu-preview-one" src="/images/long-coc/menu-1.jpg" alt="Trang thực đơn thứ nhất" />
-            <ImageLightbox className="menu-preview menu-preview-two" src="/images/long-coc/menu-2.jpg" alt="Trang thực đơn thứ hai" />
+            <ImageLightbox className="menu-preview menu-preview-one" src="/images/long-coc/menu-new-1.jpg" alt="Thực đơn: Set Việt, set chay và mẹt đồ nướng" />
+            <ImageLightbox className="menu-preview menu-preview-two" src="/images/long-coc/menu-new-2.jpg" alt="Thực đơn: lẩu, tiềm, mâm cỗ Long Cốc và món lai rai" />
+            <ImageLightbox className="menu-preview menu-preview-three" src="/images/long-coc/menu-new-3.jpg" alt="Thực đơn đồ uống" />
           </div>
-          <p className="food-note">Thực đơn chi tiết và giá sẽ được cập nhật cùng tài liệu chính thức.</p>
+          <ul className="food-prices" aria-label="Giá tham khảo">
+            <li><span>Set Việt</span><b>200k – 250k / người</b></li>
+            <li><span>Mẹt đồ nướng, lẩu Long Cốc</span><b>480k / 2 người · 850k / 4 người</b></li>
+            <li><span>Mâm cỗ Long Cốc</span><b>1.500k / 6 người</b></li>
+            <li><span>Cà phê, trà, sinh tố</span><b>từ 35k</b></li>
+          </ul>
+          <p className="food-note">Bấm vào từng trang để xem thực đơn đầy đủ, hoặc <a href="/menu-long-coc.pdf" target="_blank" rel="noreferrer">tải thực đơn PDF</a>.</p>
         </div>
       </section>
 
