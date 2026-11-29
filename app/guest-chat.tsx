@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom';
 const quickQuestions = [
   {
     question: 'Giá phòng như thế nào?',
-    answer: 'Giá ưu đãi hiện từ 280.000đ/giường tại nhà sàn Ao. Bungalow đồi chè từ 1.200.000đ/2 khách; nhà cổ 1.320.000đ/4 khách. Giá đã gồm ăn sáng.',
+    answer: 'Giá từ 350.000đ/giường tại nhà sàn Ao. Bungalow đồi chè từ 1.500.000đ/2 khách; nhà cổ 1.650.000đ/4 khách. Giá đã gồm ăn sáng.',
   },
   {
     question: 'Đi nhóm đông có phù hợp không?',

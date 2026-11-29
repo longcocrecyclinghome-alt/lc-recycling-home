@@ -125,7 +125,7 @@ export default function Home() {
           </div>
           <dl className="hero-facts" aria-label="Điểm nổi bật">
             <div><dt>10.000m²</dt><dd>Đồi chè, cây xanh<br />và hồ tự nhiên</dd></div>
-            <div><dt>Kỷ lục</dt><dd>Nhiều đồ tái chế<br />nhất Việt Nam</dd></div>
+            <div><dt>Kỷ lục Guinness</dt><dd>Nhiều đồ tái chế<br />nhất Việt Nam</dd></div>
             <div><dt>5 khu</dt><dd>Bungalow, nhà cổ<br />và nhà sàn</dd></div>
           </dl>
         </div>
@@ -158,6 +158,7 @@ export default function Home() {
             <p>
               Giữa đồi chè Long Cốc, những chai lọ, cánh cửa cũ và mảng vật liệu từng bị bỏ quên được ghép lại thành một không gian có ký ức.
             </p>
+            <p>Long Cốc Recycling Home được Kỷ lục Guinness Việt Nam ghi nhận là Khu nghỉ dưỡng xanh có nhiều đồ tái chế nhất Việt Nam.</p>
             <p className="story-note">Tái sử dụng · Sống chậm · Gần thiên nhiên</p>
           </div>
         </div>
@@ -334,32 +335,32 @@ export default function Home() {
           <p className="section-index section-index-light">06 · Giá phòng</p>
           <h2 id="pricing-title">Rõ ràng trước<br />khi bạn lên đường.</h2>
         </div>
-        <ul className="price-table" aria-label="Bảng giá phòng ưu đãi">
+        <ul className="price-table" aria-label="Bảng giá phòng">
           <li className="price-row">
             <div><b>Khu nhà sàn Ao</b><span>250m² · tối đa 30 khách · tính giá theo giường</span></div>
-            <div className="price-values"><del>350.000đ / giường 1m</del><strong>280.000đ / giường 1m</strong><del>600.000đ / giường 1,6m (2 khách)</del><strong>480.000đ / giường 1,6m</strong></div>
+            <div className="price-values"><strong>350.000đ / giường 1m</strong><strong>600.000đ / giường 1,6m (2 khách)</strong></div>
           </li>
           <li className="price-row">
             <div><b>Bungalow đồi chè · 1 giường</b><span>5 căn · 35m² · giường 2m × 2,2m · tiêu chuẩn 2 khách</span></div>
-            <div className="price-values"><del>1.500.000đ / 2 khách</del><strong>1.200.000đ / 2 khách</strong></div>
+            <div className="price-values"><strong>1.500.000đ / 2 khách</strong></div>
           </li>
           <li className="price-row">
             <div><b>Bungalow đồi chè · 2 giường</b><span>5 căn · 35m² · 2 giường 1,6m × 2m · tiêu chuẩn 4 khách</span></div>
-            <div className="price-values"><del>2.100.000đ / 4 khách</del><strong>1.680.000đ / 4 khách</strong></div>
+            <div className="price-values"><strong>2.100.000đ / 4 khách</strong></div>
           </li>
           <li className="price-row">
             <div><b>Khu nhà cổ</b><span>2 căn · 2 giường 1,6m × 2m · tiêu chuẩn 4 khách</span></div>
-            <div className="price-values"><del>1.650.000đ / 4 khách</del><strong>1.320.000đ / 4 khách</strong></div>
+            <div className="price-values"><strong>1.650.000đ / 4 khách</strong></div>
           </li>
           <li className="price-row">
             <div><b>Bungalow giữa hồ</b><span>35m² · mái kính ngắm sao · tiêu chuẩn 2 khách</span></div>
-            <div className="price-values"><del>1.600.000đ / 2 khách</del><strong>1.280.000đ / 2 khách</strong></div>
+            <div className="price-values"><strong>1.600.000đ / 2 khách</strong></div>
           </li>
           <li className="price-row">
             <div><b>Khu nhà sàn đồi</b><span>2 tầng · 120m² · tiêu chuẩn 10–12 khách</span></div>
-            <div className="price-values"><del>4.200.000đ / 10 khách</del><strong>3.360.000đ / 10 khách</strong></div>
+            <div className="price-values"><strong>4.200.000đ / 10 khách</strong></div>
           </li>
-          <li className="price-note">Giá ưu đãi đã giảm 20% và bao gồm ăn sáng. Phụ thu Bungalow và Nhà cổ: 300.000đ / khách, tối đa 4 khách / phòng.</li>
+          <li className="price-note">Giá niêm yết, đã bao gồm ăn sáng. Phụ thu Bungalow và Nhà cổ: 300.000đ / khách, tối đa 4 khách / phòng.</li>
         </ul>
       </section>
 
