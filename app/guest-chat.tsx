@@ -6,11 +6,15 @@ import { createPortal } from 'react-dom';
 const quickQuestions = [
   {
     question: 'Giá phòng như thế nào?',
-    answer: 'Giá ưu đãi hiện từ 280.000đ/giường tại nhà sàn Ao. Bungalow đồi chè từ 1.200.000đ/2 khách; nhà cọ từ 640.000đ/2 khách. Giá đã gồm ăn sáng.',
+    answer: 'Giá ưu đãi hiện từ 280.000đ/giường tại nhà sàn Ao. Bungalow đồi chè từ 1.200.000đ/2 khách; nhà cổ 1.320.000đ/4 khách. Giá đã gồm ăn sáng.',
   },
   {
     question: 'Đi nhóm đông có phù hợp không?',
     answer: 'Có. Nhà sàn Ao phù hợp đoàn tới 30 khách, còn nhà sàn Đồi dành cho nhóm 10–12 khách thuê nguyên căn.',
+  },
+  {
+    question: 'Tour 2 giờ giá bao nhiêu?',
+    answer: 'Tour off-road đồi chè 2 giờ giá 400.000đ/khách, có chuyến bình minh, hoàng hôn và săn Ngân Hà. Xem lịch trình ở mục Tour 2H.',
   },
   {
     question: 'Long Cốc Recycling Home ở đâu?',

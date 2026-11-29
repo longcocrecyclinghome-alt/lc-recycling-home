@@ -5,12 +5,13 @@ import { createPortal } from 'react-dom';
 
 type StoryDialogProps = {
   caption: string;
+  images?: { alt: string; src: string }[];
   kicker: string;
   number: string;
   title: string;
 };
 
-export function StoryDialog({ caption, kicker, number, title }: StoryDialogProps) {
+export function StoryDialog({ caption, images, kicker, number, title }: StoryDialogProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -39,6 +40,12 @@ export function StoryDialog({ caption, kicker, number, title }: StoryDialogProps
             <div className="story-dialog-caption">
               {caption.trim().split(/\n\s*\n/).map((paragraph, index) => <p key={`${index}-${paragraph.slice(0, 20)}`}>{paragraph}</p>)}
             </div>
+            {images && (
+              <div className="story-dialog-images">
+                {/* oxlint-disable-next-line next/no-img-element */}
+                {images.map((image) => <img key={image.src} src={image.src} alt={image.alt} loading="lazy" />)}
+              </div>
+            )}
           </article>
         </dialog>,
         document.body,

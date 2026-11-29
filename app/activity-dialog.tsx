@@ -23,8 +23,8 @@ const activities = [
   },
   {
     name: 'Workshop làm xôi ngũ sắc',
-    detail: 'Tìm hiểu cách tạo màu từ các loại củ và lá trong vườn.',
-    time: '09:00 thứ Tư và thứ Sáu hằng tuần',
+    detail: 'Tạo màu tự nhiên từ các loại củ và lá trong vườn.',
+    time: '09:30 thứ Tư hoặc thứ Sáu hằng tuần',
     note: 'Miễn phí',
   },
   {
@@ -33,10 +33,16 @@ const activities = [
     note: 'Miễn phí',
   },
   {
-    name: 'Khám phá cung đường ngắm đồi chè',
-    detail: 'Điểm ngắm bình minh, hoàng hôn và Dải Ngân Hà.',
+    name: 'Tour ngắm đồi chè bằng xe off-road',
+    detail: 'Cung đường ngắm bình minh, hoàng hôn và Dải Ngân Hà.',
     time: '2 giờ · xem chi tiết tại mục Tour 2H',
-    note: 'Có thu phí xe và hướng dẫn viên',
+    note: 'Có thu phí',
+  },
+  {
+    name: 'Bể bơi sỏi vô cực',
+    detail: 'Bể lát sỏi mịn, nước xử lý bằng công nghệ điện phân muối.',
+    time: '07:00 – 20:00 hằng ngày',
+    note: 'Miễn phí',
   },
 ];
 
@@ -85,6 +91,9 @@ export function ActivityDialog() {
                 </li>
               ))}
             </ol>
+            <a className="activity-poster-link" href="/images/long-coc/activities-poster.jpg" target="_blank" rel="noreferrer">
+              Xem bảng hoạt động song ngữ Việt – Anh <span aria-hidden="true">↗</span>
+            </a>
           </section>
         </dialog>,
         document.body,

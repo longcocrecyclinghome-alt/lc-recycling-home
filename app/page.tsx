@@ -4,16 +4,71 @@ import { GuestChat } from './guest-chat';
 import { ImageLightbox } from './image-lightbox';
 import { StoryDialog } from './story-dialog';
 import { TourCarousel } from './tour-carousel';
-import { TourDialog } from './tour-dialog';
+import { TOUR_PRICE, TourDialog } from './tour-dialog';
+import { VideoReels } from './video-reels';
 import blog1Caption from '../src/blogs/blog1/blog1.txt?raw';
 import blog2Caption from '../src/blogs/blog2/blog2.txt?raw';
 import blog3Caption from '../src/blogs/blog3/blog3.txt?raw';
+import blog4Caption from '../src/blogs/blog4/blog4.txt?raw';
 
 const galleryImages = [
+  ...Array.from({ length: 15 }, (_, index) => `new/${String(index + 1).padStart(2, '0')}.jpg`),
   'blogs/blog1/791738544_122135353383352085_6547678781794261905_n.jpg', 'blogs/blog1/791738544_122135354385352085_6679969267739404664_n.jpg', 'blogs/blog1/791890187_122135354067352085_2320784067566839605_n.jpg', 'blogs/blog1/791996883_122135354763352085_6835726384657420363_n.jpg', 'blogs/blog1/792091171_122135355099352085_5796572665175687647_n.jpg', 'blogs/blog1/792506782_122135354481352085_4656047890465365277_n.jpg', 'blogs/blog1/792506786_122135353341352085_8685687830757324677_n.jpg', 'blogs/blog1/792766687_122135353647352085_4780492960323049505_n.jpg', 'blogs/blog1/792915460_122135354019352085_4570101446555961538_n.jpg', 'blogs/blog1/793002147_122135353965352085_537530233104752117_n.jpg', 'blogs/blog1/793002160_122135354259352085_370011358849754404_n.jpg', 'blogs/blog1/793245570_122135353911352085_4462698375335025166_n.jpg', 'blogs/blog1/794096104_122135353293352085_3917906467708614974_n.jpg', 'blogs/blog1/796332340_122135353461352085_2630398348386934461_n.jpg',
   'blogs/blog2/792766684_122135591589352085_235097256750071410_n.jpg', 'blogs/blog2/792915448_122135591919352085_2151498709929845204_n.jpg', 'blogs/blog2/793002157_122135591319352085_5271370120441148065_n.jpg', 'blogs/blog2/793245567_122135591427352085_2080649044069938867_n.jpg', 'blogs/blog2/793245575_122135591835352085_778742561166222446_n.jpg', 'blogs/blog2/794144776_122135591373352085_1345928345854646588_n.jpg', 'blogs/blog2/798743939_122135591469352085_2855742433634961013_n.jpg',
   'blogs/blog3/792705582_122135975319352085_5755501330749458011_n.jpg', 'blogs/blog3/794725595_122135975499352085_2128921241564406758_n.jpg', 'blogs/blog3/795235453_122135975403352085_8943296675818765867_n.jpg', 'blogs/blog3/798080180_122135975673352085_3789682076064929711_n.jpg', 'blogs/blog3/798215738_122135975721352085_7348984584942084897_n.jpg', 'blogs/blog3/799085903_122135975361352085_7770822083023284784_n.jpg',
   'more_gallery/2aOboQxhIp1Hi7HLi2t4ZSpW9IPbuJDjdiKs20B6.jpg', 'more_gallery/2aOboQxhImHHDxKlhJdJsy4Nmc6VjN6vpBQAaWKe.jpg', 'more_gallery/2aOboQxhIlnNZrpu95bke7wy1Dk3LYh0Yup0Vx5s.jpg',
+];
+
+const roomTypes: { name: string; spec: string; description: string; details: string[]; image?: string }[] = [
+  {
+    name: 'Bungalow đồi chè',
+    spec: '10 căn · 35m²',
+    description: 'Mỗi căn là một tác phẩm từ vật liệu tái chế, nhìn thẳng ra những đồi chè bát úp.',
+    details: ['5 căn 1 giường lớn 2m × 2,2m, cho cặp đôi hoặc gia đình nhỏ', '5 căn 2 giường 1,6m × 2m, cho nhóm bạn hoặc gia đình', 'Đệm và gối chuẩn khách sạn 5 sao'],
+    image: '/images/gallery/new/04.jpg',
+  },
+  {
+    name: 'Khu nhà sàn ao',
+    spec: '250m² · tối đa 30 khách',
+    description: 'Tầng 1 là quầy đón khách, nhà hàng và quán café. Tầng 2 là không gian ngủ tập thể cho đoàn trải nghiệm, phượt hoặc teambuilding.',
+    details: ['Tính giá theo giường 1m hoặc 1,6m', 'Sức chứa tối đa 30 khách'],
+    image: '/images/gallery/new/09.jpg',
+  },
+  {
+    name: 'Bungalow giữa hồ',
+    spec: '1 căn · 35m²',
+    description: 'Căn nhà nằm giữa lòng hồ, mái kính trong suốt để ngắm trăng sao ngay trên giường.',
+    details: ['Tầm nhìn bao quát mặt hồ', 'Có thể ngồi trên mái nhà hóng gió đêm', 'Tiêu chuẩn 2 khách'],
+  },
+  {
+    name: 'Khu nhà cổ',
+    spec: '2 căn · 2 giường 1,6m × 2m',
+    description: 'Kiến trúc cổ truyền ấm cúng và hoài niệm, hợp với gia đình hoặc nhóm bạn 4–6 người.',
+    details: ['Mỗi căn 2 giường lớn 1,6m × 2m', 'Tiêu chuẩn 4 khách'],
+  },
+  {
+    name: 'Khu nhà sàn đồi',
+    spec: 'Nguyên căn · 2 tầng · 120m²/tầng',
+    description: 'Thuê trọn căn cho nhóm 10–12 khách, tầm nhìn cao thoáng và không gian sinh hoạt chung để ngắm sao đêm.',
+    details: ['Thuê nguyên căn', 'Tiêu chuẩn 10 khách, tối đa 12 khách'],
+  },
+];
+
+const reels = [
+  {
+    src: '/videos/sunrise-tea-hill.mp4',
+    poster: '/videos/sunrise-poster.jpg',
+    title: 'Bình minh trên đồi chè',
+    caption: 'Mặt trời lên sau biển mây, ngay điểm dừng của tour sáng.',
+    duration: '0:20',
+  },
+  {
+    src: '/videos/hidden-gems-tour.mp4',
+    poster: '/videos/hidden-gems-poster.jpg',
+    title: 'Cung đường off-road và thác nước',
+    caption: 'Xe điện 3 bánh băng qua đồi chè, ghé những góc ít người biết.',
+    duration: '1:27',
+  },
 ];
 
 export default function Home() {
@@ -33,6 +88,7 @@ export default function Home() {
           <a href="#cau-chuyen">Câu chuyện</a>
           <a href="#phong">Phòng</a>
           <a href="#trai-nghiem">Tour 2H</a>
+          <a href="#video">Video</a>
           <a href="#am-thuc">Ẩm thực</a>
           <a href="#gia">Giá</a>
           <a href="#vi-tri">Vị trí</a>
@@ -48,6 +104,7 @@ export default function Home() {
         <a href="#cau-chuyen">Câu chuyện</a>
         <a href="#phong">Phòng</a>
         <a href="#trai-nghiem">Tour 2H</a>
+        <a href="#video">Video</a>
         <a href="#am-thuc">Ẩm thực</a>
         <a href="#gia">Giá</a>
         <a href="#vi-tri">Vị trí</a>
@@ -67,9 +124,9 @@ export default function Home() {
             <a className="text-link" href="#dat-phong">Gửi yêu cầu đặt phòng <span aria-hidden="true">↗</span></a>
           </div>
           <dl className="hero-facts" aria-label="Điểm nổi bật">
-            <div><dt>01</dt><dd>Trên đồi chè<br />Long Cốc</dd></div>
-            <div><dt>02</dt><dd>Không gian<br />tái chế</dd></div>
-            <div><dt>03</dt><dd>Nhịp nghỉ<br />gần thiên nhiên</dd></div>
+            <div><dt>10.000m²</dt><dd>Đồi chè, cây xanh<br />và hồ tự nhiên</dd></div>
+            <div><dt>Kỷ lục</dt><dd>Nhiều đồ tái chế<br />nhất Việt Nam</dd></div>
+            <div><dt>5 khu</dt><dd>Bungalow, nhà cổ<br />và nhà sàn</dd></div>
           </dl>
         </div>
 
@@ -111,15 +168,40 @@ export default function Home() {
           <p className="section-index">02 · Không gian nghỉ</p>
           <h2 id="rooms-title">Mỗi căn phòng,<br /><em>một khoảng xanh riêng.</em></h2>
           <p className="section-intro">
-            Một nơi để chọn nhịp nghỉ phù hợp, từ chuyến đi hai người đến những buổi gặp gỡ đông vui.
+            Năm khu lưu trú trên hơn 10.000m² đồi chè, cây xanh và hồ nước, cho cặp đôi, gia đình đến những đoàn đông người.
           </p>
         </div>
-        <div className="rooms-showcase">
-          <div className="rooms-photo" aria-hidden="true" />
-          <div className="rooms-callout">
-            <p>Thông tin hạng phòng, quy cách giường, sức chứa và giá ưu đãi được cập nhật tập trung tại bảng giá bên dưới để bạn dễ theo dõi.</p>
-            <a className="button button-primary" href="#gia">Xem hạng phòng &amp; giá <span aria-hidden="true">↓</span></a>
+        <ul className="room-types" aria-label="Các khu lưu trú">
+          {roomTypes.map((room) => (
+            <li className="room-type" key={room.name}>
+              {room.image && (
+                <ImageLightbox className="room-type-image" src={room.image} alt={room.name} style={{ backgroundImage: `url("${room.image}")` }} />
+              )}
+              <div className="room-type-copy">
+                <h3>{room.name}</h3>
+                <p className="room-type-spec">{room.spec}</p>
+                <p>{room.description}</p>
+                <ul>
+                  {room.details.map((detail) => <li key={detail}>{detail}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="rooms-amenities">
+          <div>
+            <h3>Bể bơi sỏi tự nhiên</h3>
+            <p>Lát hoàn toàn bằng sỏi mịn, nước xử lý bằng công nghệ điện phân muối an toàn cho da. Mở cửa 07:00 – 20:00.</p>
           </div>
+          <div>
+            <h3>Hồ nước giữa khu nghỉ</h3>
+            <p>Chèo kayak, đạp vịt, dạo bè nổi và khu câu cá thư giãn cho các cần thủ.</p>
+          </div>
+          <div>
+            <h3>Ăn sáng theo set</h3>
+            <p>Đã gồm trong giá phòng. Nhà hàng phục vụ bữa trưa và tối với món Mường Long Cốc và món fusion (có thu phí).</p>
+          </div>
+          <a className="button button-primary" href="#gia">Xem bảng giá phòng <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
@@ -130,8 +212,8 @@ export default function Home() {
             <h2 id="tour-title">Long Cốc<br /><em>trong hai giờ.</em></h2>
           </div>
           <div className="tour-heading-copy">
-            <p>Chạm bình minh · Say tình hoàng hôn · Săn Ngân Hà</p>
-            <span>Ba hành trình ngắn để nhìn đồi chè ở ba khoảnh khắc rất khác nhau.</span>
+            <p>Off-road đồi chè bằng xe điện 3 bánh, đón bình minh, hoàng hôn hoặc săn Ngân Hà.</p>
+            <span>Xuất phát và kết thúc ngay tại Long Cốc Recycling Home, cùng hướng dẫn viên địa phương.</span>
           </div>
         </div>
 
@@ -139,39 +221,65 @@ export default function Home() {
           <div className="tour-image-wrap">
             <TourCarousel
               images={[
+                { src: '/images/tour/offroad-3.jpg', alt: 'Xe off-road chở khách qua đồi chè Long Cốc', label: 'Off-road' },
                 { src: '/images/tour/sunrise.jpg', alt: 'Bình minh trên đồi chè Long Cốc', label: 'Bình minh' },
                 { src: '/images/tour/sunset.jpg', alt: 'Hoàng hôn tại Long Cốc', label: 'Hoàng hôn' },
-                { src: '/images/tour/mkw.jpg', alt: 'Bầu trời đêm và Dải Ngân Hà ở Long Cốc', label: 'Dải Ngân Hà' },
+                { src: '/images/gallery/new/05.jpg', alt: 'Ngắm Dải Ngân Hà trên đồi Long Cốc', label: 'Dải Ngân Hà' },
+                { src: '/images/tour/offroad-4.jpg', alt: 'Xe off-road giữa những luống chè', label: 'Đồi chè' },
               ]}
             />
             <dl className="tour-facts" aria-label="Thông tin chung của tour">
               <div><dt>Thời lượng</dt><dd>2 giờ</dd></div>
-              <div><dt>Giá tour</dt><dd>350.000đ / khách</dd></div>
-              <div><dt>Đồng hành</dt><dd>Hướng dẫn viên địa phương</dd></div>
+              <div><dt>Giá tour</dt><dd>{TOUR_PRICE}</dd></div>
+              <div><dt>Phương tiện</dt><dd>Xe điện 3 bánh off-road</dd></div>
             </dl>
           </div>
 
           <div className="tour-options">
             <TourDialog
               eyebrow="Lựa chọn 01 · Bình minh"
-              title="Tour đón bình minh"
-              time="04:30 – 06:30"
+              title="Ngắm bình minh & off-road đồi chè"
+              time="05:30 – 07:30"
               note="Đẹp nhất vào mùa sương mây bồng bềnh."
+              overview="Thức dậy sớm để ngắm đồi chè Long Cốc lúc bình minh. Chuyến đi ngắn đưa bạn qua những lối mòn giữa nương chè, đến các điểm ngắm cảnh đẹp và hòa mình vào khung cảnh làng quê."
               steps={[
-                { time: '04:30 – 04:45', title: 'Khởi hành trong sương sớm', description: 'Hướng dẫn viên địa phương đón đoàn dưới chân đồi chè và bắt đầu hành trình qua những cung đường uốn lượn.' },
-                { time: '04:45 – 05:45', title: 'Săn biển mây và bình minh', description: 'Dừng tại đỉnh đồi đẹp, ngắm những triền chè dần hiện ra và được hỗ trợ chụp ảnh, quay phim.' },
-                { time: '05:45 – 06:30', title: 'Thưởng trà và thư giãn', description: 'Thưởng thức trà Bát Tiên đặc sản Long Cốc hoặc đồ uống ấm theo mùa, nghe chuyện văn hóa Mường rồi trở về Home.' },
+                { time: '05:30', title: 'Tập trung tại Recycling Home', description: 'Gặp hướng dẫn viên địa phương và chuẩn bị cho hành trình săn bình minh.' },
+                { time: '05:45', title: 'Off-road khám phá đồi chè', description: 'Vi vu trên xe điện 3 bánh len lỏi qua những nương chè, chinh phục các lối mòn mộc mạc và ngắm những đồi chè bát úp nhấp nhô.' },
+                { time: '06:15', title: 'Đi bộ đón bình minh, chụp ảnh', description: 'Tản bộ lên điểm ngắm cảnh để đón những tia nắng đầu tiên xuyên qua lớp sương mờ trên thảm chè.' },
+                { time: '06:45', title: 'Khám phá nương chè', description: 'Hít thở không khí trong lành của vùng núi cao và tìm hiểu công việc của người dân bản địa.' },
+                { time: '07:15', title: 'Ăn sáng & thưởng trà', description: 'Trở về Recycling Home dùng bữa sáng mang hương vị bản địa và nhâm nhi tách trà Long Cốc.' },
+                { time: '07:30', title: 'Kết thúc tour', description: 'Kết thúc hành trình tại Recycling Home.' },
+              ]}
+              highlights={[
+                'Bình minh trên danh thắng đồi chè Long Cốc',
+                'Off-road bằng xe điện 3 bánh thân thiện với môi trường',
+                'Lối mòn ẩn hiện trong nương chè',
+                'Ảnh đẹp vào khung giờ vàng',
+                'Trà Long Cốc hái và pha tại chỗ',
               ]}
             />
             <TourDialog
               eyebrow="Lựa chọn 02 · Hoàng hôn"
-              title="Tour ngắm hoàng hôn"
-              time="16:30 – 18:30"
+              title="Ngắm hoàng hôn & off-road đồi chè"
+              time="16:00 – 18:00"
+              note="Giờ khởi hành có thể linh hoạt theo mùa và thời điểm mặt trời lặn."
+              overview="Một buổi chiều thong thả trên đồi chè Long Cốc: off-road qua những đồi bát úp bằng xe điện 3 bánh, đi bộ giữa nương chè và khép lại bằng hoàng hôn giờ vàng. Không cần dậy sớm."
               steps={[
-                { time: '16:30 – 16:50', title: 'Đón gió chiều trung du', description: 'Đón đoàn tại homestay, phổ biến lộ trình và hướng dẫn an toàn trước khi lên đỉnh đồi.' },
-                { time: '16:50 – 17:50', title: 'Săn ảnh hoàng hôn', description: 'Ngắm các triền chè chuyển từ sắc vàng sang cam và hồng tím, với hỗ trợ chụp ảnh và quay phim.' },
-                { time: '17:50 – 18:30', title: 'Đồ uống sunset trên đồi', description: 'Thưởng thức beer lạnh hoặc cocktail, nghe nhạc nhẹ và ngắm mặt trời lặn trước khi trở lại Home.' },
+                { time: '16:00', title: 'Tập trung tại Recycling Home', description: 'Gặp hướng dẫn viên địa phương và bắt đầu hành trình buổi chiều.' },
+                { time: '16:15', title: 'Off-road khám phá đồi chè', description: 'Băng qua nương chè và làng quê yên bình trên những cung đường off-road mộc mạc.' },
+                { time: '16:45', title: 'Khám phá nương chè', description: 'Tản bộ giữa các đồi chè, ngắm toàn cảnh và tìm hiểu nhịp sống làm nông của người dân địa phương.' },
+                { time: '17:15', title: 'Ngắm hoàng hôn & giờ vàng', description: 'Đến điểm ngắm cảnh đẹp để nhìn mặt trời khuất dần sau rặng núi chè, thời điểm đẹp nhất để chụp ảnh.' },
+                { time: '17:45', title: 'Trở về Recycling Home', description: 'Chuyến xe thư thả quay về, ngắm đồi chè lúc chạng vạng.' },
+                { time: '18:00', title: 'Kết thúc tour', description: 'Kết thúc hành trình tại Recycling Home.' },
               ]}
+              highlights={[
+                'Hoàng hôn trên đồi chè Long Cốc',
+                'Không cần dậy sớm',
+                'Off-road bằng xe điện 3 bánh thân thiện với môi trường',
+                'Ảnh đẹp vào giờ vàng',
+                'Cuộc sống làng quê và nét đẹp lao động của người bản địa',
+              ]}
+              brochure={{ src: '/images/tour/sunset-offroad-brochure.jpg', alt: 'Tờ giới thiệu tour hoàng hôn và off-road đồi chè Long Cốc' }}
             />
             <TourDialog
               eyebrow="Lựa chọn 03 · Ngân Hà"
@@ -186,6 +294,15 @@ export default function Home() {
             />
           </div>
         </div>
+      </section>
+
+      <section className="video-section section-pad" id="video" aria-labelledby="video-title">
+        <div className="video-heading">
+          <p className="section-index section-index-light">04 · Video</p>
+          <h2 id="video-title">Xem Long Cốc<br /><em>trước khi đến.</em></h2>
+          <p>Những thước phim quay tại đồi chè và trên cung đường tour. Bấm vào video để xem, video chỉ tải khi bạn bấm phát.</p>
+        </div>
+        <VideoReels reels={reels} />
       </section>
 
       <section className="food-section section-pad" id="am-thuc" aria-labelledby="food-title">
@@ -223,22 +340,26 @@ export default function Home() {
             <div className="price-values"><del>350.000đ / giường 1m</del><strong>280.000đ / giường 1m</strong><del>600.000đ / giường 1,6m (2 khách)</del><strong>480.000đ / giường 1,6m</strong></div>
           </li>
           <li className="price-row">
-            <div><b>Khu Bungalow đồi chè</b><span>10 căn · 35m² · tiêu chuẩn 2 khách</span></div>
+            <div><b>Bungalow đồi chè · 1 giường</b><span>5 căn · 35m² · giường 2m × 2,2m · tiêu chuẩn 2 khách</span></div>
             <div className="price-values"><del>1.500.000đ / 2 khách</del><strong>1.200.000đ / 2 khách</strong></div>
           </li>
           <li className="price-row">
-            <div><b>Khu nhà cọ</b><span>Nhà cọ 1 &amp; 2 · 2 giường 1,6 × 2m</span></div>
-            <div className="price-values"><del>800.000đ / 2 khách</del><strong>640.000đ / 2 khách</strong></div>
+            <div><b>Bungalow đồi chè · 2 giường</b><span>5 căn · 35m² · 2 giường 1,6m × 2m · tiêu chuẩn 4 khách</span></div>
+            <div className="price-values"><del>2.100.000đ / 4 khách</del><strong>1.680.000đ / 4 khách</strong></div>
           </li>
           <li className="price-row">
-            <div><b>Bungalow view hồ</b><span>35m² · tiêu chuẩn 2 khách</span></div>
+            <div><b>Khu nhà cổ</b><span>2 căn · 2 giường 1,6m × 2m · tiêu chuẩn 4 khách</span></div>
+            <div className="price-values"><del>1.650.000đ / 4 khách</del><strong>1.320.000đ / 4 khách</strong></div>
+          </li>
+          <li className="price-row">
+            <div><b>Bungalow giữa hồ</b><span>35m² · mái kính ngắm sao · tiêu chuẩn 2 khách</span></div>
             <div className="price-values"><del>1.600.000đ / 2 khách</del><strong>1.280.000đ / 2 khách</strong></div>
           </li>
           <li className="price-row">
             <div><b>Khu nhà sàn đồi</b><span>2 tầng · 120m² · tiêu chuẩn 10–12 khách</span></div>
             <div className="price-values"><del>4.200.000đ / 10 khách</del><strong>3.360.000đ / 10 khách</strong></div>
           </li>
-          <li className="price-note">Giá ưu đãi đã giảm 20% và bao gồm ăn sáng. Phụ thu Bungalow và Nhà cọ: 300.000đ / khách, tối đa 4 khách / phòng.</li>
+          <li className="price-note">Giá ưu đãi đã giảm 20% và bao gồm ăn sáng. Phụ thu Bungalow và Nhà cổ: 300.000đ / khách, tối đa 4 khách / phòng.</li>
         </ul>
       </section>
 
@@ -290,7 +411,7 @@ export default function Home() {
         </details>
         <details className="journal-disclosure">
           <summary>
-            <span><strong>Nhật ký Long Cốc</strong><small>Ba câu chuyện nhỏ từ ngôi nhà và vùng đồi chè</small></span>
+            <span><strong>Nhật ký Long Cốc</strong><small>Bốn câu chuyện nhỏ từ ngôi nhà và vùng đồi chè</small></span>
             <b aria-hidden="true">+</b>
           </summary>
           <div className="journal-grid">
@@ -305,6 +426,19 @@ export default function Home() {
             <article className="journal-card">
               <div className="journal-image experience-image-reborn" aria-hidden="true" />
               <StoryDialog number="03" kicker="Những bông hoa không héo" title="Câu chuyện sống lại của rác." caption={blog3Caption} />
+            </article>
+            <article className="journal-card">
+              <div className="journal-image experience-image-symphony" aria-hidden="true" />
+              <StoryDialog
+                number="04"
+                kicker="Reduce – Reuse – Recycle"
+                title="Bản giao hưởng của tái chế và thiên nhiên mộc mạc."
+                caption={blog4Caption}
+                images={[
+                  { src: '/images/gallery/blogs/blog4/family-meal.jpg', alt: 'Gia đình dùng bữa dưới mái hoa tái chế' },
+                  { src: '/images/gallery/blogs/blog4/aerial.jpg', alt: 'Toàn cảnh bungalow và bể bơi giữa đồi chè' },
+                ]}
+              />
             </article>
           </div>
         </details>
